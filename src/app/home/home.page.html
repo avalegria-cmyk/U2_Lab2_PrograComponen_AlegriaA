@@ -1,20 +1,107 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Laboratorio IONIC - Gestión de Estudiantes</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">Práctica 3 - Web Components</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="ion-padding">
+
+    <!-- Explicación -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Conceptos Aplicados</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ul>
+          <li><strong>Custom Elements:</strong> &lt;tarjeta-estudiante&gt;</li>
+          <li><strong>Shadow DOM:</strong> Encapsulación de estilos</li>
+          <li><strong>HTML Templates:</strong> Plantilla reutilizable</li>
+          <li><strong>ES Modules:</strong> Importaciones TypeScript</li>
+        </ul>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Formulario -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Agregar Nuevo Estudiante</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+
+        <ion-item>
+          <ion-label position="floating">Nombre Completo</ion-label>
+          <ion-input [(ngModel)]="nombre" placeholder="Ej: Juan Pérez"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Carrera</ion-label>
+          <ion-input [(ngModel)]="carrera" placeholder="Ej: Ingeniería en TI"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Nivel</ion-label>
+          <ion-select [(ngModel)]="nivel" placeholder="Seleccione el nivel">
+            <ion-select-option *ngFor="let n of niveles" [value]="n">{{ n }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-button expand="block" color="success" class="ion-margin-top" (click)="agregarEstudiante()">
+          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+          Agregar Estudiante
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Lista -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Lista de Estudiantes ({{ 2+estudiantes.length }})</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Estudiantes registrados de forma estatica.</p>
+        <tarjeta-estudiante>
+            <span slot="nombre">Adonis Alegria</span>
+            <span slot="carrera">Ingeniería en Tecnologías de la Información</span>
+            <span slot="nivel">6to Nivel</span>
+            <span slot="fecha">Registrado: 12/5/2024, 10:30 AM</span>
+          </tarjeta-estudiante>
+
+          <tarjeta-estudiante>
+            <span slot="nombre">Pablo Puente</span>
+            <span slot="carrera">Ingeniería en Tecnologías de la Información</span>
+            <span slot="nivel">8to Nivel</span>
+            <span slot="fecha">Registrado: 12/5/2024, 10:31 AM</span>
+          </tarjeta-estudiante>
+          <p>Estudiantes registrados de forma dinámica.</p>
+        <div *ngIf="estudiantes.length === 0" class="mensaje-vacio">
+          <p>No hay estudiantes registrados. ¡Agrega uno nuevo!</p>
+        </div>
+        <div *ngFor="let est of estudiantes; let i = index" class="estudiante-container">
+
+
+          <tarjeta-estudiante>
+            <span slot="nombre">{{ est.nombre }}</span>
+            <span slot="carrera">{{ est.carrera }}</span>
+            <span slot="nivel">{{ est.nivel }}</span>
+            <span slot="fecha">Registrado: {{ est.fecha | date:'short' }}</span>
+          </tarjeta-estudiante>
+
+          <ion-button color="danger" size="small" expand="block" (click)="eliminarEstudiante(i)">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
   </div>
 </ion-content>
